@@ -1,0 +1,61 @@
+<Window x:Class="IMesh.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:IMesh"
+        Title="iMesh Retro" Width="1024" Height="670" MinWidth="760" MinHeight="82" WindowStyle="None" ResizeMode="CanResize" Background="{DynamicResource Head}" UseLayoutRounding="True" FontFamily="Tahoma" FontSize="12" Icon="pack://application:,,,/assets/app.ico" WindowStartupLocation="CenterScreen">
+  <WindowChrome.WindowChrome><WindowChrome CaptionHeight="80" ResizeBorderThickness="5" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
+  <Grid x:Name="Root">
+    <Grid.RowDefinitions><RowDefinition Height="81"/><RowDefinition Height="33"/><RowDefinition/><RowDefinition Height="35"/><RowDefinition Height="4"/></Grid.RowDefinitions>
+
+    <!-- blue player header -->
+    <Grid Background="{DynamicResource Head}">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="227"/><ColumnDefinition/><ColumnDefinition Width="229"/></Grid.ColumnDefinitions>
+      <Border Grid.ColumnSpan="3" Height="1" VerticalAlignment="Top" Background="{DynamicResource HeadTop}"/><Border Grid.ColumnSpan="3" Height="1" VerticalAlignment="Bottom" Background="{DynamicResource HeadLine}"/>
+      <StackPanel Orientation="Horizontal" Height="18" VerticalAlignment="Top" Margin="13,4,0,0">
+        <Border x:Name="Led" Width="7" Height="4" Margin="2,0,5,0" Background="#8CF26A"><Border.Effect><DropShadowEffect ShadowDepth="0" BlurRadius="5" Color="#7DFF52"/></Border.Effect></Border>
+        <Button x:Name="UserBtn" Style="{StaticResource Flat}" Click="UserMenu"><StackPanel Orientation="Horizontal"><TextBlock x:Name="UserName" FontFamily="Verdana" FontSize="11" Foreground="{DynamicResource Ink}" MaxWidth="150" TextTrimming="CharacterEllipsis"/><l:Ico Kind="tri" Width="7" Height="7" Fill="{DynamicResource Ink}" Margin="5,1,0,0"/></StackPanel></Button>
+        <Button x:Name="RegBtn" Style="{StaticResource Flat}" Margin="8,0,0,0" Click="Register"><TextBlock Text="{l:T (Register new user)}" FontFamily="Verdana" FontSize="11" Foreground="{DynamicResource Ink}"/></Button>
+      </StackPanel>
+      <Border x:Name="SearchBox" Background="{DynamicResource Field}" Width="193" Height="23" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="19,36,0,0">
+        <Grid><l:Ico Kind="glass" Width="12" Height="12" HorizontalAlignment="Left" Margin="5,0,0,0" Fill="#8193A6"/><TextBox x:Name="Query" Tag="{l:T Search iMesh...}" Margin="18,0,18,0" Background="Transparent" BorderThickness="0" FontSize="11" KeyDown="QueryKey"/><Button Style="{StaticResource Flat}" Width="18" HorizontalAlignment="Right" Click="QueryHistory"><l:Ico Kind="tri" Width="9" Height="9" Fill="#45566A"/></Button></Grid>
+      </Border>
+      <Grid Grid.Column="1" x:Name="Deck" FlowDirection="LeftToRight">
+        <StackPanel x:Name="Social" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,14,0,0" FlowDirection="LeftToRight">
+          <Button Style="{StaticResource Flat}" Margin="0,0,2,0" ToolTip="{l:T Start DJ from this song}" Click="ShareDj"><l:Ico Kind="sqdj" Width="13" Height="13"/></Button><Button Style="{StaticResource Flat}" Margin="0,0,2,0" ToolTip="{l:T Find videos}" Click="ShareVideo"><l:Ico Kind="sqvideo" Width="13" Height="13"/></Button><Button Style="{StaticResource Flat}" Margin="0,0,2,0" ToolTip="{l:T Share on Facebook}" Click="ShareFacebook"><l:Ico Kind="sqfb" Width="13" Height="13"/></Button><Button Style="{StaticResource Flat}" ToolTip="{l:T Post on Twitter}" Click="ShareTwitter"><l:Ico Kind="sqtw" Width="13" Height="13"/></Button>
+        </StackPanel>
+        <TextBlock x:Name="SongTitle" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="70,13,40,0" FontFamily="Verdana" FontSize="11.5" Foreground="{DynamicResource InkLight}" TextTrimming="CharacterEllipsis"/>
+        <Path x:Name="WordMark" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,9,0,0" Width="48" Height="19" Stretch="Uniform" Fill="{DynamicResource InkDim}" Opacity=".75" FlowDirection="LeftToRight"/>
+        <Button x:Name="Heart" Style="{StaticResource Flat}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,0,0" Click="HeartClick"><l:Ico x:Name="HeartIco" Kind="heart" Hollow="True" Fill="{DynamicResource InkDim}" Width="15" Height="15"/></Button>
+        <l:Bar x:Name="Seek" VerticalAlignment="Top" Margin="0,31,0,0"/>
+        <TextBlock x:Name="TimeNow" FlowDirection="LeftToRight" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,48,0,0" FontFamily="Verdana" FontSize="10.5" Foreground="{DynamicResource InkDim}"/><TextBlock x:Name="TimeAll" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,48,0,0" FontFamily="Verdana" FontSize="10.5" Foreground="{DynamicResource InkDim}"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="13,50,0,0" Height="22" FlowDirection="LeftToRight">
+          <Button Style="{StaticResource Flat}" ToolTip="{l:T Previous}" Click="PrevClick"><l:Ico Kind="prev" Width="18" Height="18" Fill="{DynamicResource InkLight}"/></Button><Button Style="{StaticResource Flat}" Margin="10,0" ToolTip="{l:T Play / Pause}" Click="PlayClick"><l:Ico x:Name="PlayIco" Kind="play" Width="19" Height="19" Fill="{DynamicResource InkLight}"/></Button><Button Style="{StaticResource Flat}" ToolTip="{l:T Next}" Click="NextClick"><l:Ico Kind="next" Width="18" Height="18" Fill="{DynamicResource InkLight}"/></Button><Button Style="{StaticResource Flat}" Margin="11,0,0,0" ToolTip="{l:T Stop}" Click="StopClick"><l:Ico Kind="stop" Width="14" Height="14" Fill="{DynamicResource InkLight}"/></Button>
+        </StackPanel>
+      </Grid>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,12,0" Height="18">
+        <Button Style="{StaticResource Flat}" Click="MainMenu" x:Name="MenuBtn"><StackPanel Orientation="Horizontal"><TextBlock Text="{l:T Menu}" FontFamily="Verdana" FontSize="11" Foreground="{DynamicResource Ink}"/><l:Ico Kind="tri" Width="7" Height="7" Fill="{DynamicResource Ink}" Margin="4,1,0,0"/></StackPanel></Button>
+        <Button Style="{StaticResource Flat}" Margin="9,0,0,0" ToolTip="{l:T Mini mode}" Click="MiniClick"><l:Ico Kind="mini" Width="11" Height="11" Fill="{DynamicResource Ink}"/></Button><Button Style="{StaticResource Flat}" Margin="8,0,0,0" ToolTip="{l:T Minimize}" Click="MinClick"><l:Ico Kind="min" Width="11" Height="11" Fill="{DynamicResource Ink}"/></Button><Button Style="{StaticResource Flat}" Margin="8,0,0,0" ToolTip="{l:T Maximize}" Click="MaxClick"><l:Ico Kind="max" Width="11" Height="11" Fill="{DynamicResource Ink}"/></Button><Button Style="{StaticResource Flat}" Margin="8,0,0,0" ToolTip="{l:T Close}" Click="CloseClick"><l:Ico Kind="close" Width="10" Height="10" Fill="{DynamicResource Ink}"/></Button>
+      </StackPanel>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="26,36,0,0" Height="20" FlowDirection="LeftToRight">
+        <Button Style="{StaticResource Flat}" ToolTip="{l:T Shuffle}" Click="ShuffleClick"><l:Ico x:Name="ShufIco" Kind="shuffle" Width="17" Height="17" Fill="{DynamicResource InkLight}"/></Button><Button Style="{StaticResource Flat}" Margin="9,0,0,0" ToolTip="{l:T Repeat}" Click="RepeatClick"><l:Ico x:Name="RepIco" Kind="repeat" Width="14" Height="14" Fill="{DynamicResource InkLight}"/></Button><Button Style="{StaticResource Flat}" Margin="16,0,0,0" ToolTip="{l:T Mute}" Click="MuteClick"><l:Ico x:Name="VolIco" Kind="volume" Width="14" Height="14" Fill="{DynamicResource InkLight}"/></Button><l:Bar x:Name="Vol" Round="True" Width="75" Margin="13,0,0,0"/><Button Style="{StaticResource Flat}" Margin="11,0,0,0" ToolTip="{l:T Change colour}" Click="SkinMenu"><l:Ico Kind="brush" Width="16" Height="16" Fill="{DynamicResource InkLight}"/></Button>
+      </StackPanel>
+    </Grid>
+
+    <!-- tabs -->
+    <Grid Grid.Row="1" Background="#E8E8E8"><Border Height="1" VerticalAlignment="Top" Background="#F4FBFF"/><Border Height="1" VerticalAlignment="Bottom" Background="#7A7A7A"/><StackPanel x:Name="Tabs" Orientation="Horizontal" Margin="21,0,130,0" VerticalAlignment="Bottom" HorizontalAlignment="Left"/><StackPanel x:Name="SideTabs" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,13,0"/></Grid>
+
+    <!-- content + right pane -->
+    <Grid Grid.Row="2" Background="White"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition x:Name="SideCol" Width="214"/></Grid.ColumnDefinitions>
+      <Grid x:Name="Stage"/>
+      <Grid x:Name="VideoPane" Background="Black" Visibility="Collapsed"><Border x:Name="VideoArea" Margin="0,0,0,26"/><DockPanel VerticalAlignment="Bottom" Height="26" Background="#1C1C1C" LastChildFill="False"><TextBlock x:Name="VideoName" Foreground="#CCC" Margin="10,0" VerticalAlignment="Center"/><Button DockPanel.Dock="Right" Style="{StaticResource Flat}" Margin="0,0,10,0" Click="VideoClose"><TextBlock Text="{l:T Hide video}" Foreground="#DDD"/></Button><Button DockPanel.Dock="Right" Style="{StaticResource Flat}" Margin="0,0,16,0" Click="VideoFull"><TextBlock Text="{l:T Full screen}" Foreground="#DDD"/></Button></DockPanel></Grid>
+      <Border x:Name="SidePane" Grid.Column="1" Background="#F9F9F9" BorderBrush="#9C9C9C" BorderThickness="1,0,0,0"/>
+      <Grid x:Name="TubePane" Grid.ColumnSpan="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="213" Height="222" Visibility="Collapsed" Background="#1C1C1C"><l:Tube x:Name="Tube" Margin="0,0,0,22"/><StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Right" Height="22"><Button Style="{StaticResource Flat}" Margin="0,0,10,0" Click="TubeSize"><TextBlock x:Name="TubeSizeText" Foreground="#DDD" FontSize="11"/></Button></StackPanel></Grid>
+    </Grid>
+
+    <!-- status strip -->
+    <Border Grid.Row="3" Background="#F1F1F1" BorderBrush="#C0C0C0" BorderThickness="0,1,0,0"><Grid>
+      <Button x:Name="DownBtn" HorizontalAlignment="Left" Margin="16,0,0,0" Height="27" Padding="8,0,11,0" Click="DownloadsClick"><StackPanel Orientation="Horizontal"><l:Ico Kind="down" Width="12" Height="12" Fill="#222"/><TextBlock x:Name="DownText" FontFamily="Verdana" FontSize="12.6" Margin="5,0,0,1"/></StackPanel></Button>
+      <TextBlock x:Name="Promo" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="170,0,60,0" FontSize="11" Foreground="#111" TextDecorations="Underline" Cursor="Hand" TextTrimming="CharacterEllipsis" MouseLeftButtonUp="PromoClick"/>
+      <Button HorizontalAlignment="Right" Margin="0,0,17,0" Width="31" Height="26" Padding="0" ToolTip="{l:T Mini mode}" Click="MiniClick"><l:Ico Kind="mini" Width="13" Height="13" Fill="#333"/></Button>
+      <Path HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,1,1" Fill="#777" Data="M8,0 h2 v2 h-2 Z M8,4 h2 v2 h-2 Z M4,4 h2 v2 h-2 Z M8,8 h2 v2 h-2 Z M4,8 h2 v2 h-2 Z M0,8 h2 v2 h-2 Z" IsHitTestVisible="False"/>
+    </Grid></Border>
+    <Border Grid.Row="4" Background="{DynamicResource Head}"/>
+  </Grid>
+</Window>

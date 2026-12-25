@@ -1,0 +1,6 @@
+bin/
+obj/
+dist/
+selftest/
+reference/
+tools/icon_preview.png

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>iMesh-Retro</AssemblyName>
+    <Product>iMesh Retro</Product>
+    <AssemblyTitle>iMesh Retro (unofficial fan remake)</AssemblyTitle>
+    <Company>dor2500</Company>
+    <Copyright>dor2500</Copyright>
+    <RootNamespace>IMesh</RootNamespace>
+    <ApplicationIcon>assets\app.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NoWarn>WFO5001;WFO1000;CA1416;CS4014</NoWarn>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>IMesh.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2739.15" />
+    <Resource Include="assets/app.ico" />
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.Text" />
+  </ItemGroup>
+</Project>
