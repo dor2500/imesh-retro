@@ -230,7 +230,7 @@ public partial class MainWindow : Window
     protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
     {
         base.OnClosing(e); if (!exiting && tray.Visible) { e.Cancel = true; Hide(); if (!E.Set.TrayTold) { E.Set.TrayTold = true; E.Set.Save(); tray.ShowBalloonTip(4000, "iMesh", Lang.T("iMesh keeps running here. Right-click to exit."), System.Windows.Forms.ToolTipIcon.Info); } return; }
-        if (mini) Mini(); if (WindowState == WindowState.Normal) E.Set.Window = new[] { Left, Top, Width, Height }; E.Set.Save(); tick.Stop(); E.Play.Tube = null; Tube.Kill(); E.Play.Changed -= Sync; E.Play.Failed -= PlayFailed; E.Play.Drained -= DjMore; E.Lib.Changed -= LibChanged; E.Tr.Finished -= Finished; E.Mesh.Chat -= GotChat; tray.Visible = false; tray.Dispose(); downWin?.Close(); foreach (var c in chats.ToList()) c.Close();
+        if (mini) Mini(); if (WindowState == WindowState.Normal && !double.IsNaN(Left) && !double.IsNaN(Top)) E.Set.Window = new[] { Left, Top, Width, Height }; E.Set.Save(); tick.Stop(); E.Play.Tube = null; Tube.Kill(); E.Play.Changed -= Sync; E.Play.Failed -= PlayFailed; E.Play.Drained -= DjMore; E.Lib.Changed -= LibChanged; E.Tr.Finished -= Finished; E.Mesh.Chat -= GotChat; tray.Visible = false; tray.Dispose(); downWin?.Close(); foreach (var c in chats.ToList()) c.Close();
     }
 }
 

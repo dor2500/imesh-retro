@@ -19,7 +19,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/dor2500/imesh-retro/releases/latest/download/iMesh-Retro.exe"><b>⬇️ הורדה ל-Windows (קובץ אחד, בלי התקנה)</b></a>
+  <a href="https://github.com/dor2500/imesh-retro/releases/latest/download/iMesh-Retro-Setup.exe"><b>⬇️ הורדת ההתקנה ל-Windows</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/dor2500/imesh-retro/releases/latest/download/iMesh-Retro.exe">קובץ אחד, בלי התקנה</a>
 </p>
 
 > **פרויקט מעריצים לא רשמי.** אין לו קשר לחברת iMesh, והוא לא מתחבר לרשת המקורית, שנסגרה ב-2016. אין כאן קוד או קבצים של התוכנה המקורית.
@@ -51,11 +53,15 @@
 | --- | --- |
 | ![עברית](docs/screenshots/hebrew_search.png) | ![ירוק](docs/screenshots/green.png) |
 
+| ההתקנה באנגלית | ההתקנה בעברית |
+| --- | --- |
+| ![Setup](docs/screenshots/setup_en.png) | ![התקנה](docs/screenshots/setup_he.png) |
+
 ## איך מתחילים
 
-1. מורידים את `iMesh-Retro.exe` ומפעילים. הקובץ לא חתום, ולכן Windows עשוי להציג אזהרה בפתיחה הראשונה.
+1. מורידים את `iMesh-Retro-Setup.exe` ומפעילים. ההתקנה היא למשתמש הנוכחי, בלי הרשאות מנהל, ואפשר להסיר אותה מ"אפליקציות מותקנות". מי שמעדיף בלי התקנה מפעיל את `iMesh-Retro.exe`. הקובץ לא חתום, ולכן Windows עשוי להציג אזהרה בפתיחה הראשונה.
 2. אם חומת האש שואלת, מאשרים גישה ברשת פרטית. בלי זה מחשבים אחרים לא ימצאו אותך.
-3. לעברית: Menu ← Language ← עברית.
+3. לעברית: בוחרים עברית בתחילת ההתקנה, או Menu ← Language ← עברית.
 
 **חברים באותה רשת** מופיעים לבד. **חברים במקום אחר** מוסיפים דרך People ← Add a Friend עם הכתובת שלהם. הצד שמקבל צריך להפעיל UPnP בהעדפות (Connections), או להשתמש ב-VPN. מאחורי חיבור עם כתובת משותפת (CGNAT) יעבוד רק VPN.
 
@@ -69,10 +75,10 @@
 
 ## בנייה מהקוד
 
-נדרש .NET SDK 9.
+נדרש .NET SDK 9, ולקובץ ההתקנה גם Inno Setup 6.7.
 
 ```powershell
-./build.ps1          # dist\iMesh-Retro.exe
+./build.ps1          # dist\iMesh-Retro.exe ו-dist\iMesh-Retro-Setup.exe
 ./build.ps1 -Test    # בנייה ואז בדיקה עצמית
 ```
 
@@ -83,6 +89,7 @@
 | `src/Net.cs` | גילוי משתמשים, שרת הקבצים, צ'אט ו-UPnP |
 | `src/Transfer.cs` | הורדה ממקורות רבים וחיפוש ב-Internet Archive |
 | `src/Catalog.cs`, `src/Tube.cs` | קטלוג המוזיקה ונגן YouTube |
+| `installer/imesh.iss`, `tools/banner.py` | ההתקנה והציור שבראש החלון שלה |
 | `src/MainWindow.xaml`, `src/Pages.cs`, `src/Theme.xaml` | הממשק |
 
 ## רישיון וקרדיטים
